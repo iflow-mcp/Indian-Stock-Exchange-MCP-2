@@ -17,8 +17,9 @@ const server = new McpServer({
 
 // Helper function for making NWS API requests
 async function makeNWSRequest<T>(url: string): Promise<T | null> {
+  const apiKey = process.env.ISE_API_KEY || '<Indian Stock Exchange API Key>';
   const headers = {
-    'x-api-key':<Indian Stock Exchange API Key>
+    'x-api-key': apiKey
   };
 
   try {
